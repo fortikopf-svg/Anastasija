@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171313">
+  <title>Für Anastasija ♡</title>
+  <style>
+    :root {
+      --bg: #171313;
+      --panel: #211a1a;
+      --cream: #f5eee7;
+      --muted: #c8b9b0;
+      --rose: #d7a6a4;
+      --line: rgba(245,238,231,.15);
+    }
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; }
+    body.locked { height: 100vh; overflow: hidden; }
+
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--cream);
+      font-family: Georgia, "Times New Roman", serif; line-height: 1.7;
+    }
+    button, input { font: inherit; }
+    .wrap { width: min(920px, calc(100% - 36px)); margin: auto; }
+    .hero {
+      min-height: 100svh; display: grid; place-items: center; text-align: center;
+      padding: 72px 0; position: relative; overflow: hidden;
+      background: radial-gradient(ellipse at 50% 42%, #493031 0%, #261c1d 36%, var(--bg) 75%);
+    }
+    .hero::before, .hero::after {
+      content: "✦"; position: absolute; color: rgba(215,166,164,.45);
+      font-size: 18px; animation: float 5s ease-in-out infinite;
+    }
+    .hero::before { top: 19%; left: 17%; }
+    .hero::after { right: 16%; bottom: 22%; animation-delay: 1.5s; }
+    .eyebrow {
+      text-transform: uppercase; letter-spacing: .28em; font: 11px/1.5 Arial, sans-serif;
+      color: var(--rose);
+    }
+    h1 { font-size: clamp(48px, 10vw, 88px); line-height: 1.05; font-weight: 400; margin: 22px 0 16px; }
+    .hero p { color: var(--muted); font-size: 17px; margin: 0 auto 34px; }
+    .heart { color: var(--rose); font-size: 25px; }
+    .btn {
+      border: 1px solid rgba(215,166,164,.65); color: var(--cream); background: transparent;
+      border-radius: 999px; padding: 12px 25px; cursor: pointer; transition: .25s;
+    }
+    .btn:hover { background: rgba(215,166,164,.13); transform: translateY(-2px); }
+    .scroll { position: absolute; bottom: 24px; color: #aa9690; font: 10px Arial,sans-serif; letter-spacing: .2em; }
+    section { padding: 92px 0; }
+    .section-title { text-align: center; font-size: clamp(30px, 5vw, 43px); font-weight: 400; margin: 0 0 12px; }
+    .sub { text-align: center; color: var(--muted); margin: 0 auto 38px; max-width: 520px; }
+    .letter {
+      max-width: 700px; margin: auto; padding: clamp(25px, 6vw, 52px);
+      background: linear-gradient(145deg, #292020, #211a1a); border: 1px solid var(--line);
+      box-shadow: 0 20px 70px rgba(0,0,0,.18); position: relative;
+    }
+    .letter::before { content: "♡"; position: absolute; top: 14px; right: 22px; color: var(--rose); font-size: 24px; }
+    .letter p { color: #e8ddd5; font-size: 17px; }
+    .letter .salute { color: var(--rose); font-size: 21px; }
+    .signature { color: var(--rose); font-style: italic; font-size: 21px; margin-top: 30px; }
+    .memory-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .memory {
+      min-height: 230px; border: 1px solid var(--line); background: #2a2222;
+      display: grid; place-items: center; text-align: center; color: #bca9a2;
+      overflow: hidden; position: relative;
+    }
+    .memory img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+    .memory span { padding: 20px; font-size: 14px; }
+    .tools { text-align: center; margin-top: 20px; }
+    .upload {
+      display: inline-block; margin: 6px; border: 1px solid var(--line); padding: 9px 14px;
+      border-radius: 999px; color: var(--muted); font: 12px Arial,sans-serif; cursor: pointer;
+    }
+    .upload input { display: none; }
+    .music-box {
+      max-width: 580px; margin: auto; padding: 28px; text-align: center;
+      background: var(--panel); border: 1px solid var(--line);
+    }
+    .disc {
+      width: 84px; height: 84px; border-radius: 50%; margin: 0 auto 18px;
+      display: grid; place-items: center; border: 1px solid rgba(215,166,164,.55);
+      color: var(--rose); font-size: 30px; background: radial-gradient(circle, #3c292b, #1d1718);
+    }
+    audio { width: 100%; margin-top: 16px; }
+    .final { text-align: center; padding: 105px 0 115px; background: linear-gradient(180deg, var(--bg), #302021); }
+    .final h2 { font-weight: 400; font-size: clamp(30px, 6vw, 48px); margin: 10px 0; }
+    .final p { color: var(--rose); font-size: 20px; }
+    footer { text-align: center; color: #8f7e79; font: 11px Arial,sans-serif; padding: 22px; letter-spacing: .08em; }
+    @keyframes float { 50% { transform: translateY(-12px) rotate(12deg); opacity: .7; } }
+
+    .flower-overlay {
+      position: fixed; inset: 0; z-index: 20; display: grid; place-items: center;
+      overflow: hidden; background: rgba(23, 19, 19, .97);
+      opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility .45s;
+    }
+    .flower-overlay.show { opacity: 1; visibility: visible; }
+    .flower-message {
+      position: relative; z-index: 2; text-align: center; padding: 24px;
+      animation: message-in 1s ease both;
+    }
+    .flower-message .small { color: var(--rose); letter-spacing: .25em; text-transform: uppercase; font: 10px Arial,sans-serif; }
+    .flower-message h2 { font-size: clamp(35px, 8vw, 62px); font-weight: 400; margin: 14px 0; }
+    .flower-message p { color: var(--muted); margin: 0; }
+    .bloom {
+      position: absolute; top: -12vh; user-select: none; pointer-events: none;
+      animation: blossom-fall var(--duration, 4s) ease-in forwards;
+      filter: drop-shadow(0 5px 12px rgba(215,166,164,.18));
+    }
+    @keyframes blossom-fall {
+      0% { transform: translate3d(0,-5vh,0) rotate(0deg) scale(.45); opacity: 0; }
+      12% { opacity: 1; }
+      75% { opacity: .95; }
+      100% { transform: translate3d(var(--drift, 30px),115vh,0) rotate(420deg) scale(1.15); opacity: 0; }
+    }
+    @keyframes message-in {
+      from { opacity: 0; transform: translateY(18px) scale(.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @media (max-width: 650px) {
+      section { padding: 70px 0; }
+      .memory-grid { grid-template-columns: 1fr; }
+      .memory { min-height: 260px; }
+    }
+  </style>
+</head>
+<body class="locked">
+  <div class="flower-overlay" id="flowerOverlay" aria-hidden="true">
+    <div class="flower-message">
+      <div class="small">Nur für dich</div>
+      <h2>Anastasija ♡</h2>
+      <p>Ein kleiner Blumengruß für meinen Lieblingsmenschen.</p>
+    </div>
+  </div>
+  <header class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Eine kleines Geschenk für die wichtigste Person in meinem Leben</div>
+      <h1>Anastasija<span class="heart"> ♡</span></h1>
+      <p>Du machst jeden Tag schöner mein Sonnenschein</p>
+      <button class="btn" onclick="openLetter()">Öffne deinen Brief</button>
+    </div>
+    <div class="scroll">SCROLLE LANGSAM NACH UNTEN ↓</div>
+  </header>
+
+  <main>
+    <section id="brief">
+      <div class="wrap">
+        <h2 class="section-title">Ein paar Worte für dich</h2>
+        <p class="sub">Weil du manchmal mehr verdienst als nur eine Nachricht.</p>
+        <article class="letter">
+          <p class="salute">Meine Liebe Anastasija,</p>
+          <p>
+            Ich sag’s dir nicht oft genug aber du bist alles was ich je erträumt habe.
+            Ich liebe dich und ich liebe wenn du zeigst wie sehr du mich liebst.
+          </p>
+          <p>
+            Du bist das schönste, intelligenteste und fleißigste Mädchen was ich kenne.
+            Ich hoffe du erreichst all deine Träume und ich hoffe auch dass ich dabei
+            neben dir stehen darf und dich mit allem unterstützen kann.
+          </p>
+          <p>
+            Ich wünsche mir auch dass du mich weiterhin so liebst und mich in meinen
+            Wegen glücklich machst so wie ich dich. Du bleibst für immer die einzige
+            Person auf dieser Welt die mein Herz ausgewählt hat also fühl dich
+            besonders denn du bist es.
+          </p>
+          <p>Ich liebe dich bis zum Mond und wieder zurück.</p>
+          <div class="signature">Für dich, von Herzen ♡</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="erinnerungen">
+      <div class="wrap">
+        <h2 class="section-title">Unsere kleinen Erinnerungen</h2>
+        <p class="sub">Ein Platz für Momente, die du immer wieder ansehen möchtest.</p>
+        <div class="memory-grid">
+          <div class="memory"><span>Unser Lieblingsbild ♡</span></div>
+          <div class="memory"><span>Ein Moment, den ich nie vergesse</span></div>
+          <div class="memory"><span>Einfach wir zwei</span></div>
+        </div>
+        <div class="tools">
+          <label class="upload">＋ Bilder hinzufügen
+            <input id="photos" type="file" accept="image/*" multiple>
+          </label>
+          <div style="color:#9e8d87;font:11px Arial,sans-serif;margin-top:8px">Wähle bis zu drei Bilder von deinem Gerät aus.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="musik">
+      <div class="wrap">
+        <h2 class="section-title">Unser Lied</h2>
+        <p class="sub">Manche Gefühle haben ihren eigenen Soundtrack.</p>
+        <div class="music-box">
+          <div class="disc">♫</div>
+          <div style="font-size:20px">Ein Lied für Anastasija</div>
+          <div style="color:#bdaaa3;font:12px Arial,sans-serif;margin-top:5px">Füge hier euren gemeinsamen Song ein.</div>
+          <label class="upload" style="margin-top:18px">＋ Song auswählen
+            <input id="song" type="file" accept="audio/*">
+          </label>
+          <audio id="player" controls hidden></audio>
+        </div>
+      </div>
+    </section>
+
+    <section class="final">
+      <div class="wrap">
+        <div class="heart">✦</div>
+        <h2>Für immer ein besonderer Mensch.</h2>
+        <p>Ich liebe dich du bist mein stern ❤️</p>
+      </div>
+    </section>
+  </main>
+  <footer>MIT LIEBE GEMACHT · NUR FÜR ANASTASIJA ♡</footer>
+
+  <script>
+    function openLetter() {
+      const overlay = document.getElementById('flowerOverlay');
+      overlay.classList.add('show');
+      overlay.setAttribute('aria-hidden', 'false');
+      const flowers = ['🌸', '🌷', '🌹', '🌺', '🌼', '💐', '🌻'];
+      for (let i = 0; i < 48; i++) {
+        const bloom = document.createElement('span');
+        bloom.className = 'bloom';
+        bloom.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+        bloom.style.left = Math.random() * 100 + 'vw';
+        bloom.style.fontSize = (20 + Math.random() * 25) + 'px';
+        bloom.style.setProperty('--duration', (3.2 + Math.random() * 2.4) + 's');
+        bloom.style.setProperty('--drift', (Math.random() * 150 - 75) + 'px');
+        bloom.style.animationDelay = (Math.random() * 1.1) + 's';
+        overlay.appendChild(bloom);
+      }
+      window.setTimeout(() => {
+        overlay.classList.remove('show');
+        overlay.setAttribute('aria-hidden', 'true');
+        window.setTimeout(() => {
+          overlay.querySelectorAll('.bloom').forEach(el => el.remove());
+          document.body.classList.remove('locked');
+          document.querySelector('#brief').scrollIntoView({ behavior: 'smooth' });
+        }, 500);
+      }, 4300);
+    }
+    const photoInput = document.getElementById('photos');
+    photoInput.addEventListener('change', () => {
+      const slots = document.querySelectorAll('.memory');
+      [...photoInput.files].slice(0, 3).forEach((file, i) => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          slots[i].innerHTML = '';
+          const img = document.createElement('img');
+          img.src = e.target.result;
+          img.alt = 'Gemeinsame Erinnerung';
+          slots[i].appendChild(img);
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+    document.getElementById('song').addEventListener('change', event => {
+      const file = event.target.files[0];
+      if (!file) return;
+      const player = document.getElementById('player');
+      if (player.dataset.url) URL.revokeObjectURL(player.dataset.url);
+      const url = URL.createObjectURL(file);
+      player.src = url;
+      player.dataset.url = url;
+      player.hidden = false;
+    });
+  </script>
+</body>
+</html>
